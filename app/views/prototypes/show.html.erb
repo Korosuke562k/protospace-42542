@@ -44,15 +44,13 @@
           <% end %>
         <% end %>
         <%# // ログインしているユーザーには上記を表示する %>
-        <% if user_signed_in? %>
         <ul class="comments_lists">
-          <%= @comments.each do |comment| %>
+          <% @comments.each do |comment| %>
             <li class="comments_list">
-              <%=  comment.content %>
-              <%= link_to comment.user.name, "users/#{current_user.id}", class: :comment_user %>
+              <%= comment.content %>
+              <%= link_to comment.user.name, "/users/#{@prototype.user.id}", class: :comment_user %>
             </li>
           <% end %>
-        <% end %>
           <%# // 投稿に紐づくコメントを一覧する処理を記述する %>
         </ul>
       </div>
